@@ -1,3 +1,35 @@
+# Alyx Jailbreak 0.343
+
+## Русский
+
+Изменения относительно [0.342](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.342):
+
+- Исправлен запуск на Quest 2 и совместимость GNU-движка с его процессором.
+- Скорректировано положение рук и контроллеров Quest 2 Touch.
+- На Quest 2 доступны VRS и Valve Auto Fidelity; VRS по умолчанию выключен при новой установке.
+- Двойное нажатие Y переключает фонарик только после его получения в кампании; устранены лишние источники света.
+- Добавлен экспорт архива с логами вылетов из лаунчера.
+
+Крайне рекомендуется включить **Valve Auto Fidelity**. На Quest 2 для этого нужно отключить сглаживание.
+
+**PICO:** переход на GNU/glibc мог нарушить совместимость с этими шлемами; она пока не подтверждена.
+
+## English
+
+Changes since [0.342](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.342):
+
+- Fixed Quest 2 startup and GNU engine CPU compatibility.
+- Corrected Quest 2 Touch hand and controller alignment.
+- Added Quest 2 support for VRS and Valve Auto Fidelity; VRS defaults to off on a fresh install.
+- Double-tapping Y now toggles the flashlight only after its campaign pickup; removed stray lights.
+- Added crash-log archive export from the launcher.
+
+Enabling **Valve Auto Fidelity** is strongly recommended. On Quest 2, disable antialiasing to enable it.
+
+**PICO:** the move to GNU/glibc may have broken compatibility with these headsets; support remains unconfirmed.
+
+---
+
 # Alyx Jailbreak 0.342
 
 ## Русский

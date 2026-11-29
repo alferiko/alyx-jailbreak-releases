@@ -1,6 +1,6 @@
 ![Alyx Jailbreak](docs/images/alyx-jailbreak-cover.jpg)
 
-# Alyx Jailbreak — 0.342
+# Alyx Jailbreak — 0.343
 
 [Русский](README.ru.md) · **English** · [Download APK](https://github.com/alferiko/alyx-jailbreak-releases/releases/latest)
 
@@ -8,23 +8,24 @@ Standalone Half-Life: Alyx launcher and ARM64 runtime. This repository contains 
 
 ## What's new
 
-Changes since [0.203](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.203):
+Changes since [0.342](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.342):
 
-- Double-press Y to toggle the flashlight; local achievements and intro skipping.
-- 4,983 optimized models; 1,400 download separately with progress and resume. The pack is retained across APK updates.
-- Improved antialiasing, stereo rendering and memory use; updated graphics presets.
-- Fixed save-menu issues and crashes; improved Steam installation and APK updates.
+- Fixed Quest 2 startup and GNU engine CPU compatibility.
+- Corrected Quest 2 Touch hand and controller alignment.
+- Added Quest 2 support for VRS and Valve Auto Fidelity; VRS defaults to off on a fresh install.
+- Double-tapping Y now toggles the flashlight only after its campaign pickup; removed stray lights.
+- Added crash-log archive export from the launcher.
 
-**We strongly recommend enabling Valve Auto Fidelity.**
+Enabling **Valve Auto Fidelity** is strongly recommended. On Quest 2, disable antialiasing to enable it.
 
-**The GNU/glibc transition may have broken compatibility with PICO headsets.**
+**PICO:** the move to GNU/glibc may have broken compatibility with these headsets; support remains unconfirmed.
 
-[Release 0.342](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.342).
+[Release 0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343).
 
 ## Installation and updates
 
-1. Download [Alyx-Jailbreak-0.342.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.342/Alyx-Jailbreak-0.342.apk).
-2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.342.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
+1. Download [Alyx-Jailbreak-0.343.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.343/Alyx-Jailbreak-0.343.apk).
+2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.343.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
 3. For a first installation, download game files through the launcher using your own Steam account with a Half-Life: Alyx license, or copy the **game** folder from your Windows installation to `/sdcard/AlyxJailbreak/game/`, including every VPK part and shader file. The Steam download option appears when no complete game installation is found.
 4. Grant file access, check the game files and launch. The bundled GNU/ARM64 runtime is installed automatically.
 5. On the first game launch with game files ready, allow the optional model pack to download and unpack (about 503 MB download). The progress dialog supports resume. If unavailable, continue without it; the launcher retries on later launches. Successful installation is reused across APK updates.
@@ -44,6 +45,8 @@ Resource compression can reduce detail. Stop safely restores only the unfinished
 ## Recommended settings
 
 **We strongly recommend enabling Valve Auto Fidelity** in Graphics → Render resolution. It adjusts rendering between 60–100% with a 36 FPS target on supported Quest headsets. Press Apply and restart the game. Existing installations keep their saved resolution choice, so check it after updating.
+
+On Quest 2, turn antialiasing Off to enable Valve Auto Fidelity. VRS is available as an opt-in and defaults to Off on a fresh Quest 2 installation.
 
 Fresh Quest 3/3S defaults are **TAAU + Valve Auto Fidelity**, **36 FPS / Headset timewarp**, **Optimized models**, hidden vegetation, maximum available VRS, 512 px textures, mip 0 and a 512 MiB texture pool. A fresh installation is different from manually applying the Performance preset.
 
@@ -72,7 +75,7 @@ Presets select Headset timewarp and enable memory savings and render acceleratio
 | MSAA 2× + TAA | MSAA with temporal filtering in the center; needs more performance headroom. | 26.7% |
 | MSAA 4× | More expensive geometry smoothing; test demanding scenes first. | 32.5% |
 
-**Conditions:** Quest 3, build 3504, October 31, 2026, stationary headset, `s9/quick`, 100% render scale except TAAU (67%), Maximum VRS selected, 36 FPS limit. These are the earlier measurements used in the menu, not a benchmark of release 0.342. The comparison includes effective VRS limits: up to 4×4 for Off / SMAA / TAA / TAAU, 4×2 for MSAA 2× and the hybrid, and 2×2 for MSAA 4× on supported Quest devices.
+**Conditions:** Quest 3, build 3504, October 31, 2026, stationary headset, `s9/quick`, 100% render scale except TAAU (67%), Maximum VRS selected, 36 FPS limit. These are the earlier measurements used in the menu, not a benchmark of release 0.343. The comparison includes effective VRS limits: up to 4×4 for Off / SMAA / TAA / TAAU, 4×2 for MSAA 2× and the hybrid, and 2×2 for MSAA 4× on supported Quest devices.
 
 \* TAAU was compared with AA off at the same 67% scale. Both hit the 36 FPS ceiling, so ≈0% **does not mean reconstruction is free**. One scene does not represent every map or headset.
 
@@ -105,7 +108,7 @@ These are the original stereo screenshots from that comparison. Open them at ful
 | Render resolution | 100 / 92 / 85 / 75 / 67 / 55 / 50% scales width and height. Lower values reduce detail and load. Valve Auto Fidelity is strongly recommended where available. |
 | Dynamic resolution | The legacy dynamic mode remains for existing selections. Valve Auto Fidelity is the recommended automatic-resolution option. |
 | Valve Auto Fidelity | Strongly recommended: engine-managed automatic resolution between 60–100%, targeting 36 FPS on supported Quest headsets. Select it under Render resolution, Apply and restart. |
-| Antialiasing | See the comparison above. Choices depend on headset and resolution. Selecting AA on supported Quest devices can enable VRS and limit its strength. |
+| Antialiasing | See the comparison above. Choices depend on headset and resolution. Selecting AA on Quest 3/3S can enable VRS and limit its strength. Quest 2 keeps VRS opt-in. |
 | MQSR — image upscaling | Separate Quest upscaling enhancement. The Quest 3/3S Extreme preset enables it with MSAA 2× where supported; other presets leave it off. |
 | Image scaling | Soft/bilinear scaling reduces pixelation; sharp scaling keeps harder pixel boundaries. Some AA modes lock bilinear filtering while preserving your manual choice for compatible modes. |
 | Maximum texture resolution | −1 uses game settings; 512 / 640 / 1024 / 2048 / 4096 px. This build starts at 512. Increase only with memory headroom; this cannot restore already compressed assets. |
@@ -144,7 +147,7 @@ These are the original stereo screenshots from that comparison. Open them at ful
 
 ## Compatibility and checks
 
-Version **0.342**, build **3850**; Android 10 or newer. Tested on **Quest 3 / Android 14**. Other Quest models have device-specific settings but were not physically retested for this release.
+Version **0.343**, build **3865**; Android 10 or newer. Tested on **Quest 3 / Android 14**. Other Quest models have device-specific settings but were not physically retested for this release.
 
 **PICO compatibility warning:** the transition to GNU/glibc may have broken compatibility with PICO headsets. This release was tested on Quest 3; PICO compatibility has not been verified.
 
