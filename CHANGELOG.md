@@ -1,3 +1,41 @@
+# Alyx Jailbreak 0.351
+
+## Русский
+
+Изменения относительно [0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343):
+
+- Добавлена репроекция AppSW на Quest и поддерживаемых PICO.
+- Улучшена совместная работа AppSW, Valve Auto Fidelity и TAAU.
+- Добавлены режимы сглаживания Catmull–Rom и Catmull–Rom + FXAA.
+- Расширен каталог шейдеров кампании.
+- Улучшена защита от вылетов: исправлена очистка ресурсов TAAU.
+- На чистой установке Quest 3/3S включены AppSW, Valve Auto Fidelity и TAAU.
+
+**Крайне рекомендуется включить Valve Auto Fidelity.**
+
+Переход на GNU/glibc мог нарушить совместимость с шлемами PICO.
+
+**Спасибо FallenAngel за помощь с исправлением ошибок на шлемах семейства PICO!**
+
+## English
+
+Changes since [0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343):
+
+- Added AppSW reprojection on Quest and supported PICO headsets.
+- Improved compatibility between AppSW, Valve Auto Fidelity and TAAU.
+- Added Catmull–Rom and Catmull–Rom + FXAA antialiasing modes.
+- Expanded the campaign shader catalog.
+- Improved crash protection by fixing TAAU resource cleanup.
+- Fresh Quest 3/3S installations now enable AppSW, Valve Auto Fidelity and TAAU.
+
+**Enabling Valve Auto Fidelity is strongly recommended.**
+
+The move to GNU/glibc may have broken compatibility with PICO headsets.
+
+**Thanks to FallenAngel for helping fix bugs on PICO-family headsets!**
+
+---
+
 # Alyx Jailbreak 0.343
 
 ## Русский

@@ -1,6 +1,6 @@
 ![Alyx Jailbreak](docs/images/alyx-jailbreak-cover.jpg)
 
-# Alyx Jailbreak — 0.343
+# Alyx Jailbreak — 0.351
 
 [Русский](README.ru.md) · **English** · [Download APK](https://github.com/alferiko/alyx-jailbreak-releases/releases/latest)
 
@@ -8,24 +8,25 @@ Standalone Half-Life: Alyx launcher and ARM64 runtime. This repository contains 
 
 ## What's new
 
-Changes since [0.342](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.342):
+Changes since [0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343):
 
-- Fixed Quest 2 startup and GNU engine CPU compatibility.
-- Corrected Quest 2 Touch hand and controller alignment.
-- Added Quest 2 support for VRS and Valve Auto Fidelity; VRS defaults to off on a fresh install.
-- Double-tapping Y now toggles the flashlight only after its campaign pickup; removed stray lights.
-- Added crash-log archive export from the launcher.
+- Added AppSW reprojection on Quest and supported PICO headsets.
+- Improved compatibility between AppSW, Valve Auto Fidelity and TAAU.
+- Added Catmull–Rom and Catmull–Rom + FXAA antialiasing modes.
+- Expanded the campaign shader catalog.
+- Improved crash protection by fixing TAAU resource cleanup.
+- Fresh Quest 3/3S installations now enable AppSW, Valve Auto Fidelity and TAAU.
 
-Enabling **Valve Auto Fidelity** is strongly recommended. On Quest 2, disable antialiasing to enable it.
+**Enabling Valve Auto Fidelity is strongly recommended.**
 
-**PICO:** the move to GNU/glibc may have broken compatibility with these headsets; support remains unconfirmed.
+The move to GNU/glibc may have broken compatibility with PICO headsets.
 
-[Release 0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343).
+**Thanks to FallenAngel for helping fix bugs on PICO-family headsets!**
 
 ## Installation and updates
 
-1. Download [Alyx-Jailbreak-0.343.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.343/Alyx-Jailbreak-0.343.apk).
-2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.343.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
+1. Download [Alyx-Jailbreak-0.351.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.351/Alyx-Jailbreak-0.351.apk).
+2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.351.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
 3. For a first installation, download game files through the launcher using your own Steam account with a Half-Life: Alyx license, or copy the **game** folder from your Windows installation to `/sdcard/AlyxJailbreak/game/`, including every VPK part and shader file. The Steam download option appears when no complete game installation is found.
 4. Grant file access, check the game files and launch. The bundled GNU/ARM64 runtime is installed automatically.
 5. On the first game launch with game files ready, allow the optional model pack to download and unpack (about 503 MB download). The progress dialog supports resume. If unavailable, continue without it; the launcher retries on later launches. Successful installation is reused across APK updates.
@@ -48,7 +49,7 @@ Resource compression can reduce detail. Stop safely restores only the unfinished
 
 On Quest 2, turn antialiasing Off to enable Valve Auto Fidelity. VRS is available as an opt-in and defaults to Off on a fresh Quest 2 installation.
 
-Fresh Quest 3/3S defaults are **TAAU + Valve Auto Fidelity**, **36 FPS / Headset timewarp**, **Optimized models**, hidden vegetation, maximum available VRS, 512 px textures, mip 0 and a 512 MiB texture pool. A fresh installation is different from manually applying the Performance preset.
+Fresh Quest 3/3S defaults are **TAAU + Valve Auto Fidelity**, **AppSW**, **Optimized models**, hidden vegetation, maximum available VRS, 512 px textures, mip 0 and a 512 MiB texture pool. A fresh installation is different from manually applying the Performance preset.
 
 These presets describe Quest 3/3S; available choices differ on other headsets. Test a demanding scene, change one option at a time, press Apply and restart. Updating does not automatically apply a new preset over saved choices.
 
@@ -59,7 +60,7 @@ These presets describe Quest 3/3S; available choices differ on other headsets. T
 | Extreme | 55% render scale, MSAA 2× + MQSR where supported, Simplified models, hidden vegetation and low-memory mode. Texture detail and streaming can suffer. |
 | Restore my settings | Restores manual choices saved before applying a preset. |
 
-Presets select Headset timewarp and enable memory savings and render acceleration. Depth reprojection is also available in compatible modes, including an uncapped option. Compare moving-object distortions in your own scenes. PICO compatibility is uncertain after the GNU/glibc transition.
+Presets select Headset timewarp and enable memory savings and render acceleration. Depth reprojection is also available in compatible modes, including an uncapped option. Compare moving-object distortions in your own scenes.
 
 ### Historical antialiasing comparison (build 3504)
 
@@ -75,7 +76,7 @@ Presets select Headset timewarp and enable memory savings and render acceleratio
 | MSAA 2× + TAA | MSAA with temporal filtering in the center; needs more performance headroom. | 26.7% |
 | MSAA 4× | More expensive geometry smoothing; test demanding scenes first. | 32.5% |
 
-**Conditions:** Quest 3, build 3504, October 31, 2026, stationary headset, `s9/quick`, 100% render scale except TAAU (67%), Maximum VRS selected, 36 FPS limit. These are the earlier measurements used in the menu, not a benchmark of release 0.343. The comparison includes effective VRS limits: up to 4×4 for Off / SMAA / TAA / TAAU, 4×2 for MSAA 2× and the hybrid, and 2×2 for MSAA 4× on supported Quest devices.
+**Conditions:** Quest 3, build 3504, October 31, 2026, stationary headset, `s9/quick`, 100% render scale except TAAU (67%), Maximum VRS selected, 36 FPS limit. These are the earlier measurements used in the menu, not a benchmark of release 0.351. The comparison includes effective VRS limits: up to 4×4 for Off / SMAA / TAA / TAAU, 4×2 for MSAA 2× and the hybrid, and 2×2 for MSAA 4× on supported Quest devices.
 
 \* TAAU was compared with AA off at the same 67% scale. Both hit the 36 FPS ceiling, so ≈0% **does not mean reconstruction is free**. One scene does not represent every map or headset.
 
@@ -147,13 +148,9 @@ These are the original stereo screenshots from that comparison. Open them at ful
 
 ## Compatibility and checks
 
-Version **0.343**, build **3865**; Android 10 or newer. Tested on **Quest 3 / Android 14**. Other Quest models have device-specific settings but were not physically retested for this release.
+Version **0.351**, build **3904**; Android 10 or later. The published APK passed automated tests, package and signing checks, and a brief manual test on Quest 3. Full campaign completion and a fresh-install retest were not performed for this build.
 
-**PICO compatibility warning:** the transition to GNU/glibc may have broken compatibility with PICO headsets. This release was tested on Quest 3; PICO compatibility has not been verified.
-
-The exact published APK passed signature, package, configuration and targeted functional checks. It includes **150 runtime files, 4 bundled model files and all ten rendering variants**. On Quest 3, clean runtime/model installation, a real optional-pack GitHub download, resume, extraction, offline retry and a normal saved-game launch passed. The full Steam game was not downloaded again; its installer was exercised with test data. A full campaign run was not performed.
-
-See [SHA256SUMS](SHA256SUMS.txt) for the APK checksum and [CHANGELOG](CHANGELOG.md) for release history.
+The move to GNU/glibc may have broken compatibility with PICO headsets.
 
 ## Support
 
