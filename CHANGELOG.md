@@ -1,3 +1,37 @@
+# Alyx Jailbreak 0.352
+
+## Русский
+
+Изменения относительно [0.351](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.351):
+
+- Оптимизированы FXAA и Catmull–Rom на Quest.
+- Улучшена работа AppSW; Catmull–Rom без FXAA использует однокадровую реконструкцию.
+- Карта перехода между уровнями на Quest теперь отображается в стерео.
+- Исправлена Valve Auto Fidelity без сглаживания на PICO 4, Ultra и Space Pro.
+
+**Крайне рекомендуется включить Valve Auto Fidelity.**
+
+Переход на GNU/glibc мог нарушить совместимость с шлемами PICO.
+
+**Спасибо FallenAngel за помощь с исправлением ошибок на шлемах семейства PICO!**
+
+## English
+
+Changes since [0.351](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.351):
+
+- Optimized FXAA and Catmull–Rom on Quest.
+- Improved AppSW; Catmull–Rom without FXAA now uses single-frame reconstruction.
+- The level-transition map now renders in stereo on Quest.
+- Fixed Valve Auto Fidelity with antialiasing disabled on PICO 4, Ultra and Space Pro.
+
+**Enabling Valve Auto Fidelity is strongly recommended.**
+
+The move to GNU/glibc may have broken compatibility with PICO headsets.
+
+**Thanks to FallenAngel for helping fix bugs on PICO-family headsets!**
+
+---
+
 # Alyx Jailbreak 0.351
 
 ## Русский

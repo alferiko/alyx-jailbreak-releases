@@ -1,6 +1,6 @@
 ![Alyx Jailbreak](docs/images/alyx-jailbreak-cover.jpg)
 
-# Alyx Jailbreak — 0.351
+# Alyx Jailbreak — 0.352
 
 [Русский](README.ru.md) · **English** · [Download APK](https://github.com/alferiko/alyx-jailbreak-releases/releases/latest)
 
@@ -8,14 +8,12 @@ Standalone Half-Life: Alyx launcher and ARM64 runtime. This repository contains 
 
 ## What's new
 
-Changes since [0.343](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.343):
+Changes since [0.351](https://github.com/alferiko/alyx-jailbreak-releases/releases/tag/v0.351):
 
-- Added AppSW reprojection on Quest and supported PICO headsets.
-- Improved compatibility between AppSW, Valve Auto Fidelity and TAAU.
-- Added Catmull–Rom and Catmull–Rom + FXAA antialiasing modes.
-- Expanded the campaign shader catalog.
-- Improved crash protection by fixing TAAU resource cleanup.
-- Fresh Quest 3/3S installations now enable AppSW, Valve Auto Fidelity and TAAU.
+- Optimized FXAA and Catmull–Rom on Quest.
+- Improved AppSW; Catmull–Rom without FXAA now uses single-frame reconstruction.
+- The level-transition map now renders in stereo on Quest.
+- Fixed Valve Auto Fidelity with antialiasing disabled on PICO 4, Ultra and Space Pro.
 
 **Enabling Valve Auto Fidelity is strongly recommended.**
 
@@ -25,8 +23,8 @@ The move to GNU/glibc may have broken compatibility with PICO headsets.
 
 ## Installation and updates
 
-1. Download [Alyx-Jailbreak-0.351.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.351/Alyx-Jailbreak-0.351.apk).
-2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.351.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
+1. Download [Alyx-Jailbreak-0.352.apk](https://github.com/alferiko/alyx-jailbreak-releases/releases/download/v0.352/Alyx-Jailbreak-0.352.apk).
+2. Install over the existing app using your headset's APK installer or `adb install -r Alyx-Jailbreak-0.352.apk`. The package and signing certificate are unchanged. Do not uninstall first if you want to preserve app preferences.
 3. For a first installation, download game files through the launcher using your own Steam account with a Half-Life: Alyx license, or copy the **game** folder from your Windows installation to `/sdcard/AlyxJailbreak/game/`, including every VPK part and shader file. The Steam download option appears when no complete game installation is found.
 4. Grant file access, check the game files and launch. The bundled GNU/ARM64 runtime is installed automatically.
 5. On the first game launch with game files ready, allow the optional model pack to download and unpack (about 503 MB download). The progress dialog supports resume. If unavailable, continue without it; the launcher retries on later launches. Successful installation is reused across APK updates.
@@ -148,7 +146,7 @@ These are the original stereo screenshots from that comparison. Open them at ful
 
 ## Compatibility and checks
 
-Version **0.351**, build **3904**; Android 10 or later. The published APK passed automated tests, package and signing checks, and a brief manual test on Quest 3. Full campaign completion and a fresh-install retest were not performed for this build.
+Version **0.352**, build **3912**; Android 10 or later. The published APK passed automated tests, package and signing checks, and was installed on Quest 3. Full campaign completion and a fresh-install retest were not performed for this build.
 
 The move to GNU/glibc may have broken compatibility with PICO headsets.
 
